@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# 🏠 Roommate Manager
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web app for 6 roommates to manage household duties and tiffin voting.
 
-## Available Scripts
+## Features
+- 📅 See today's and tomorrow's duty schedule (cooking, utensils, jadu-pocha)
+- 🍱 Cooking pair posts tomorrow's tiffin menu
+- ✅ Others vote yes/no on the tiffin
+- 🔔 Notifications for your upcoming duties and menu announcements
+- 🔄 Weekly rotation of tasks between pairs
+- 📱 Mobile-friendly, works on all phones
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Setup (one-time, takes ~10 minutes)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Step 1 — Create a Supabase project (free)
+1. Go to [https://supabase.com](https://supabase.com) and sign up
+2. Click **New Project**, give it a name (e.g. "roommate-manager"), set a password
+3. Wait for it to provision (~1 min)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Step 2 — Create the database tables
+1. In your Supabase project, go to **SQL Editor → New Query**
+2. Copy the contents of `supabase_setup.sql` and paste it in
+3. Click **Run**
 
-### `npm test`
+### Step 3 — Get your API keys
+1. Go to **Settings → API**
+2. Copy your **Project URL** and **anon/public key**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Step 4 — Add keys to the app
+Open `src/supabase.js` and replace:
+```js
+const SUPABASE_URL = "YOUR_SUPABASE_URL";       // paste Project URL here
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY"; // paste anon key here
+```
 
-### `npm run build`
+### Step 5 — Customize your roommates and pairs
+Open `src/data/initialData.js` and update:
+- `ROOMMATES` — replace names with your actual roommate names
+- `PAIRS` — set which roommate IDs are in each pair
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Step 6 — Run the app
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Step 7 — Deploy (so everyone can access on their phone)
+Free options:
+- **Vercel**: `npx vercel` (easiest)
+- **Netlify**: drag the `build` folder to netlify.com
+- **GitHub Pages**: `npm run build` then push
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## How it works
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Tab | What it does |
+|-----|-------------|
+| 📅 Today | Shows who does what today |
+| 🗓️ Tomorrow | Shows who does what tomorrow |
+| 🍱 Tiffin | Cooking pair posts menu, others vote |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Rotation**: Pairs rotate tasks every week automatically.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Tiffin flow**:
+1. Cooking pair opens the Tiffin tab and posts what they're making
+2. The other 4 people see the menu and vote ✅ or ❌
+3. Cooking pair can see how many people want it
